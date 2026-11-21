@@ -1,0 +1,20 @@
+# DatLab
+
+> Small pay-per-result data tools on Apify Store: web pages and whole sites to clean Markdown for RAG, bulk screenshots, sitemap change monitoring, public ATS job feeds and SAM.gov contract opportunities. Call them over the Apify API with your own token, or through MCP.
+
+All actors honour robots.txt, need no logins, return no personal data, and don't bill failed pages. Each has a free monthly allowance. An MCP server that exposes all six as tools: https://github.com/datlabhq/datlab-mcp. Or pin one in Apify's hosted MCP server: https://mcp.apify.com/?tools=datlab/<actor-name>
+
+## Actors
+
+- [Web Page to Markdown for LLM & RAG: Fast URL Fetcher](https://datlabhq.github.io/actors/web-page-to-markdown.md): Turn any list of URLs into clean Markdown, text and metadata for LLMs, RAG and AI agents. Plain HTTP first, a headless browser only when a page needs JavaScript. Respects robots.txt. First 100 pages each month are free.
+- [Website to Markdown Crawler for LLM & RAG (Sitemaps, JS)](https://datlabhq.github.io/actors/site-to-markdown-crawler.md): Crawl a whole website into clean Markdown and text for LLMs, RAG and vector databases. Fast HTTP crawling with an automatic headless-browser fallback for JavaScript pages. Sitemaps, llms.txt, globs, depth limits. Respects robots.txt. First 300 pages each month are free.
+- [Bulk Website Screenshot: Full Page, Mobile, PNG/JPEG/PDF](https://datlabhq.github.io/actors/bulk-website-screenshot.md): Capture screenshots of many websites in one run: full page or viewport, PNG, JPEG or PDF, desktop or mobile devices, dark mode, single-element capture, hidden selectors and cookie banners. Public image URLs in the dataset. First 25 screenshots each month are free (start fee still charged).
+- [Sitemap Extractor & Change Monitor (new/removed/updated URLs)](https://datlabhq.github.io/actors/sitemap-change-monitor.md): Extract every URL from any website's sitemaps (robots.txt, sitemap index, nested, .gz, news/image/video, RSS/Atom) with lastmod, changefreq and priority. Schedule it for added, removed and updated URLs, plus optional page-content checks. First 500 URL results and 10 page checks each month are free.
+- [ATS Job Listings: Personio, Teamtailor, Workable, Recruitee](https://datlabhq.github.io/actors/ats-job-listings.md): Get open jobs from company career sites on Personio, Teamtailor, Workable and Recruitee in one unified, PII-free format. Paste careers URLs or company slugs and filter by keyword, location, department or remote. First 100 jobs each month are free.
+- [SAM.gov Contract Opportunities (US Federal, No API Key)](https://datlabhq.github.io/actors/sam-gov-contract-opportunities.md): US federal contract opportunities from SAM.gov's official public daily extract. Filter by keyword, NAICS, PSC, set-aside, notice type, agency, state and posted date. No API key, no login, no contact-person data. First 100 notices each month are free.
+
+## Optional
+
+- [Full reference for all actors](https://datlabhq.github.io/llms-full.txt): use-when, call example, output fields and cost for each actor in one file
+- [Apify Store profile](https://apify.com/datlab)
+- [GitHub](https://github.com/datlabhq)

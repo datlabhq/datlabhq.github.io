@@ -1,0 +1,153 @@
+# DatLab actors, full agent reference
+
+Generated from the live Apify Store pages. Every actor runs on Apify; you need your own APIFY_TOKEN. Prices are pay-per-event, platform usage included.
+
+
+## Web Page to Markdown for LLM & RAG: Fast URL Fetcher (datlab/web-page-to-markdown)
+
+Turn any list of URLs into clean Markdown, text and metadata for LLMs, RAG and AI agents. Plain HTTP first, a headless browser only when a page needs JavaScript. Respects robots.txt. First 100 pages each month are free.
+
+Store: https://apify.com/datlab/web-page-to-markdown | Full docs: https://apify.com/datlab/web-page-to-markdown.md
+
+**Use it when:** You have a list of known URLs and need each page as clean Markdown (main content only) plus metadata, one result per URL.
+
+**Don't use it when:** You need to discover pages by crawling a site (use datlab/site-to-markdown-crawler) or you only have search terms (this actor does no web search).
+
+**Call it** (synchronous, returns the dataset items as JSON):
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/datlab~web-page-to-markdown/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"startUrls": [{"url": "https://docs.apify.com/academy/web-scraping-for-beginners"}], "outputFormats": ["markdown"]}'
+```
+
+**Output fields:** `url`, `markdown`, `metadata.title`, `metadata.description`, `metadata.canonicalUrl`, `links`, `wordCount`, `tokenEstimate`, `crawl.renderedWith` (whether HTTP or a browser was used), `error` (set when the page failed, not billed).
+
+**Cost:** First 100 pages each month are free. Then $0.0005 per page fetched over HTTP, $0.001 per page that needed a browser, plus $0.00005 per run start. Failed and robots-blocked pages are not billed. Platform usage is included.
+
+**MCP:** add `https://mcp.apify.com/?tools=datlab/web-page-to-markdown` to your MCP client (Claude, Cursor, VS Code) to get this actor as a tool.
+
+
+## Website to Markdown Crawler for LLM & RAG (Sitemaps, JS) (datlab/site-to-markdown-crawler)
+
+Crawl a whole website into clean Markdown and text for LLMs, RAG and vector databases. Fast HTTP crawling with an automatic headless-browser fallback for JavaScript pages. Sitemaps, llms.txt, globs, depth limits. Respects robots.txt. First 300 pages each month are free.
+
+Store: https://apify.com/datlab/site-to-markdown-crawler | Full docs: https://apify.com/datlab/site-to-markdown-crawler.md
+
+**Use it when:** You need a whole docs site or section turned into Markdown for RAG or an agent knowledge base. It follows links under the start URL.
+
+**Don't use it when:** You already know the exact URLs (use datlab/web-page-to-markdown) or the site needs a login.
+
+**Call it** (synchronous, returns the dataset items as JSON):
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/datlab~site-to-markdown-crawler/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"startUrls": [{"url": "https://docs.apify.com/academy/web-scraping-for-beginners"}], "maxCrawlPages": 50}'
+```
+
+**Output fields:** `url`, `markdown`, `text`, `metadata` (title, description, canonical, language), `crawl.depth`, `crawl.renderedWith`, `wordCount`, `tokenEstimate`. Optional `links`, `htmlUrl`, `screenshotUrl`, `fileUrl`.
+
+**Cost:** First 300 pages each month are free. Then $0.0001 per HTTP page, $0.00035 per browser-rendered page, $0.0005 per saved file, plus $0.00005 per run start. Set `maxCrawlPages` to cap spend. Platform usage is included.
+
+**MCP:** add `https://mcp.apify.com/?tools=datlab/site-to-markdown-crawler` to your MCP client (Claude, Cursor, VS Code) to get this actor as a tool.
+
+
+## Bulk Website Screenshot: Full Page, Mobile, PNG/JPEG/PDF (datlab/bulk-website-screenshot)
+
+Capture screenshots of many websites in one run: full page or viewport, PNG, JPEG or PDF, desktop or mobile devices, dark mode, single-element capture, hidden selectors and cookie banners. Public image URLs in the dataset. First 25 screenshots each month are free (start fee still charged).
+
+Store: https://apify.com/datlab/bulk-website-screenshot | Full docs: https://apify.com/datlab/bulk-website-screenshot.md
+
+**Use it when:** You need PNG or JPEG screenshots (full page or viewport, desktop or mobile) of a list of URLs and want a public image URL back for each.
+
+**Don't use it when:** You need the page text (use datlab/web-page-to-markdown) or pages behind a login.
+
+**Call it** (synchronous, returns the dataset items as JSON):
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/datlab~bulk-website-screenshot/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urls": [{"url": "https://apify.com"}], "fullPage": true, "format": "png"}'
+```
+
+**Output fields:** `url`, `screenshotUrl` (direct image link in the run key-value store), `width`, `height`, `sizeBytes`, `title`, `httpStatusCode`, `error`.
+
+**Cost:** First 25 screenshots each month are free (the start fee is still charged). Then $0.0006 per screenshot plus $0.003 per run start, so batch many URLs in one run. Platform usage is included.
+
+**MCP:** add `https://mcp.apify.com/?tools=datlab/bulk-website-screenshot` to your MCP client (Claude, Cursor, VS Code) to get this actor as a tool.
+
+
+## Sitemap Extractor & Change Monitor (new/removed/updated URLs) (datlab/sitemap-change-monitor)
+
+Extract every URL from any website's sitemaps (robots.txt, sitemap index, nested, .gz, news/image/video, RSS/Atom) with lastmod, changefreq and priority. Schedule it for added, removed and updated URLs, plus optional page-content checks. First 500 URL results and 10 page checks each month are free.
+
+Store: https://apify.com/datlab/sitemap-change-monitor | Full docs: https://apify.com/datlab/sitemap-change-monitor.md
+
+**Use it when:** You need every URL in a site's sitemaps, or want to know which URLs were added, removed or had their lastmod changed since the last run, optionally with a content check of specific pages.
+
+**Don't use it when:** You need the full page text (use datlab/web-page-to-markdown) or the site has no sitemap or RSS feed.
+
+**Call it** (synchronous, returns the dataset items as JSON):
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/datlab~sitemap-change-monitor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"startUrls": ["https://crawlee.dev"], "trackChanges": true, "onlyChanges": true}'
+```
+
+**Output fields:** `url`, `lastmod`, `changeType` (`added`, `removed`, `lastmodChanged` when monitoring), `previousLastmod`, `site`, `sitemapUrl`, `recordType`. Page checks add `changed`, `changedFields`, `statusCode`, `title`, `contentHash`.
+
+**Cost:** First 500 URL results and 10 page checks each month are free. Then $0.0003 per URL result, $0.002 per page check, plus $0.00005 per run start. Use `maxUrls` and `onlyChanges` to cap spend. Platform usage is included.
+
+**MCP:** add `https://mcp.apify.com/?tools=datlab/sitemap-change-monitor` to your MCP client (Claude, Cursor, VS Code) to get this actor as a tool.
+
+
+## ATS Job Listings: Personio, Teamtailor, Workable, Recruitee (datlab/ats-job-listings)
+
+Get open jobs from company career sites on Personio, Teamtailor, Workable and Recruitee in one unified, PII-free format. Paste careers URLs or company slugs and filter by keyword, location, department or remote. First 100 jobs each month are free.
+
+Store: https://apify.com/datlab/ats-job-listings | Full docs: https://apify.com/datlab/ats-job-listings.md
+
+**Use it when:** You need open jobs from companies whose careers pages run on Personio, Teamtailor, Workable or Recruitee, in one schema, with keyword, location, remote and recency filters.
+
+**Don't use it when:** You need LinkedIn or Indeed jobs, other ATS platforms (Greenhouse, Lever, SmartRecruiters) or recruiter contact details (they are stripped).
+
+**Call it** (synchronous, returns the dataset items as JSON):
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/datlab~ats-job-listings/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"careersUrls": ["https://apply.workable.com/ottimate/"], "teamtailorCompanies": ["agilelab"], "maxItems": 100}'
+```
+
+**Output fields:** `title`, `company`, `platform`, `location`, `country`, `remote`, `workplaceType`, `department`, `employmentType`, `postedAt`, `url`, optional `description`.
+
+**Cost:** First 100 jobs each month are free. Then $0.0015 per job returned ($1.50 per 1,000) plus $0.00005 per run start. Use `maxItems` to cap spend. Platform usage is included.
+
+**MCP:** add `https://mcp.apify.com/?tools=datlab/ats-job-listings` to your MCP client (Claude, Cursor, VS Code) to get this actor as a tool.
+
+
+## SAM.gov Contract Opportunities (US Federal, No API Key) (datlab/sam-gov-contract-opportunities)
+
+US federal contract opportunities from SAM.gov's official public daily extract. Filter by keyword, NAICS, PSC, set-aside, notice type, agency, state and posted date. No API key, no login, no contact-person data. First 100 notices each month are free.
+
+Store: https://apify.com/datlab/sam-gov-contract-opportunities | Full docs: https://apify.com/datlab/sam-gov-contract-opportunities.md
+
+**Use it when:** You need US federal contract opportunities or awards from SAM.gov filtered by keyword, NAICS, PSC, set-aside, agency, state or posting date. No SAM.gov API key needed.
+
+**Don't use it when:** You need contact names, emails or phones (excluded on purpose) or non-US tenders.
+
+**Call it** (synchronous, returns the dataset items as JSON):
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/datlab~sam-gov-contract-opportunities/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"keywords": ["software"], "naicsCodes": ["5415"], "postedWithinDays": 7, "maxItems": 100}'
+```
+
+**Output fields:** `noticeId`, `solicitationNumber`, `title`, `noticeType`, `department`, `subTier`, `naicsCode`, `pscCode`, `setAside`, `postedDate`, `responseDeadline`, `popState`, `awardAmount`, `awardee`, `url`, optional `description`.
+
+**Cost:** First 100 notices each month are free. Then $0.0015 per notice returned ($1.50 per 1,000) plus $0.00005 per run start. Use `maxItems` to cap spend. Platform usage is included.
+
+**MCP:** add `https://mcp.apify.com/?tools=datlab/sam-gov-contract-opportunities` to your MCP client (Claude, Cursor, VS Code) to get this actor as a tool.
