@@ -1,0 +1,25 @@
+sku,product,category,price
+P01,Notebook A5,Stationery,4.50
+P02,Ballpoint pen,Stationery,1.20
+P03,Desk lamp,Office,24.00
+P04,Ceramic mug,Kitchen,9.90
+P05,Water bottle,Kitchen,14.50
+P06,Backpack,Travel,39.00
+P07,Travel adapter,Travel,18.00
+P08,USB-C cable,Electronics,8.50
+P09,Wireless mouse,Electronics,19.90
+P10,Keyboard,Electronics,29.00
+P11,Sticky notes,Stationery,2.80
+P12,Folder set,Office,6.40
+P13,Plant pot,Home,12.00
+P14,Cotton towel,Home,11.50
+P15,Cutting board,Kitchen,16.00
+P16,Desk organizer,Office,15.50
+P17,Highlighter pack,Stationery,3.90
+P18,Camping lantern,Travel,22.00
+P19,Headphones,Electronics,34.00
+P20,Wall clock,Home,21.00
+P21,Lunch box,Kitchen,13.50
+P22,Monitor stand,Office,27.00
+P01,Notebook A5,Stationery,4.50
+P04,Ceramic mug,Kitchen,9.90
